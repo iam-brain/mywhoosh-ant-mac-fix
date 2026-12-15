@@ -4,7 +4,7 @@ This installer makes a separate, signed copy of **MyWhoosh 6.4.0 build 1265** th
 
 | MyWhoosh | Mac | Status |
 | --- | --- | --- |
-| 6.4.0 (1265) | Apple Silicon | Installer verified; ride test pending |
+| 6.4.0 (1265) | Apple Silicon | Tested working |
 | 6.4.0 (1265) | Intel | Not fixed by this patch |
 | Other builds | Any | Untested; installer refuses them |
 
