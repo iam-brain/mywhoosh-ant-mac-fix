@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a local Apple Silicon ANT+ copy of MyWhoosh 6.2.0 build 1240."""
+"""Create a local Apple Silicon ANT+ copy of MyWhoosh 6.4.0 build 1265."""
 
 import argparse
 import hashlib
@@ -16,10 +16,10 @@ from pathlib import PurePosixPath
 
 
 DEFAULT_APP = Path("/Applications/MyWhoosh Indoor Cycling App.app")
-DEFAULT_OUTPUT = Path("/Applications/MyWhoosh ANT+ 6.2.0.app")
+DEFAULT_OUTPUT = Path("/Applications/MyWhoosh ANT+ 6.4.0.app")
 EXECUTABLE = Path("Contents/MacOS/MyWhoosh Indoor Cycling App")
-ORIGINAL_SHA256 = "4d4dac569b3176cb24188ce03328eac19d031600d16092f82c7c9ec7fdc02bf8"
-PATCH_ADDRESS = 0x1064E80E4
+ORIGINAL_SHA256 = "67b377fb36793f3e26df697a6c7e28c7a8bbd674b2f505342d82ed066c9aba47"
+PATCH_ADDRESS = 0x1064EA54C
 ORIGINAL_INSTRUCTIONS = bytes.fromhex(
     "e8 07 40 f9 08 21 40 f9 08 01 00 b4 01 00 00 14"
 )
@@ -35,15 +35,15 @@ def run(*command: str) -> None:
 def check_source(app: Path) -> None:
     info = plistlib.loads((app / "Contents/Info.plist").read_bytes())
     version = (info.get("CFBundleShortVersionString"), str(info.get("CFBundleVersion")))
-    if version != ("6.2.0", "1240"):
-        raise ValueError(f"expected MyWhoosh 6.2.0 build 1240; found {version}")
+    if version != ("6.4.0", "1265"):
+        raise ValueError(f"expected MyWhoosh 6.4.0 build 1265; found {version}")
     digest_state = hashlib.sha256()
     with (app / EXECUTABLE).open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest_state.update(chunk)
     digest = digest_state.hexdigest()
     if digest != ORIGINAL_SHA256:
-        raise ValueError("game executable differs from the tested 6.2.0 build; refusing to patch")
+        raise ValueError("game executable differs from the tested 6.4.0 build; refusing to patch")
 
 
 def patch_arm64(executable: Path) -> None:
